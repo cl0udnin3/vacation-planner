@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacation Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Year View -->
+        <div id="year-view" class="view active">
+            <header class="glass-header main-header-grid">
+                <!-- Zone 1: Title -->
+                <h1 class="header-title">Vacation Planner</h1>
+                
+                <!-- Zone 2: Year Selector -->
+                <div class="year-selector">
+                    <button id="prev-year" aria-label="Previous year">&lt;</button>
+                    <span id="current-year-display">2026</span>
+                    <button id="next-year" aria-label="Next year">&gt;</button>
+                </div>
+                
+                <!-- Zone 3: Total Days -->
+                <div class="header-stats-item">
+                    <label for="total-days-input">Total days:</label>
+                    <input type="number" id="total-days-input" value="26" min="0" />
+                </div>
+                
+                <!-- Zone 4: Available Days (Shared position) -->
+                <div class="header-available-days">
+                    <span>Available days:</span>
+                    <span id="available-days-display" class="available-amount">26</span>
+                </div>
+                
+                <!-- Zone 5: Legend (Shared position) -->
+                <div class="header-legend">
+                    <div class="legend-item"><div class="legend-box weekend-box"></div><span>Weekend</span></div>
+                    <div class="legend-item"><div class="legend-box non-working-box"></div><span>Non-working</span></div>
+                    <div class="legend-item"><div class="legend-box vacation-box"></div><span>Vacation</span></div>
+                </div>
+
+                <!-- Zone 6: Actions -->
+                <div class="header-actions">
+                    <button class="action-btn btn-help" aria-label="Help">?</button>
+                    <button id="btn-export" class="action-btn" aria-label="Export Calendar">↓ Export</button>
+                    <button id="btn-import" class="action-btn" aria-label="Import Calendar">↑ Import</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;" />
+                </div>
+            </header>
+            <main id="months-grid" class="months-grid"></main>
+        </div>
+
+        <!-- Month View -->
+        <div id="month-view" class="view hidden">
+            <header class="glass-header month-header-grid">
+                <!-- Zone 1 & 2 combined: Back Button + Title -->
+                <div class="month-header-start">
+                    <button id="back-btn" class="icon-btn">← Back</button>
+                    <h1 id="month-title" class="header-title">Month</h1>
+                </div>
+
+                <!-- Spacer to push next items to Zone 4 -->
+                <div class="header-spacer"></div>
+                
+                <!-- Zone 4: Available Days (Shared position) -->
+                <div class="header-available-days">
+                    <span>Available days:</span>
+                    <span id="available-days-display-month" class="available-amount">26</span>
+                </div>
+                
+                <!-- Zone 5: Legend (Shared position) -->
+                <div class="header-legend">
+                    <div class="legend-item"><div class="legend-box weekend-box"></div><span>Weekend</span></div>
+                    <div class="legend-item"><div class="legend-box non-working-box"></div><span>Non-working</span></div>
+                    <div class="legend-item"><div class="legend-box vacation-box"></div><span>Vacation</span></div>
+                </div>
+                
+                <!-- Actions Zone -->
+                <div class="header-actions">
+                    <button class="action-btn btn-help" aria-label="Help">?</button>
+                </div>
+            </header>
+            <main id="single-month-container" class="single-month-container"></main>
+        </div>
+
+        <!-- Context Menu -->
+        <div id="day-context-menu" class="context-menu hidden">
+            <button id="btn-set-vacation">Set as vacation day</button>
+            <button id="btn-set-nonworking">Set as non-working day</button>
+            <button id="btn-clear-day">Clear selection</button>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="help-modal" class="modal hidden">
+            <div class="modal-content glass-header">
+                <div class="modal-header">
+                    <h2>How the app works</h2>
+                    <button id="close-help" class="icon-btn close-btn" aria-label="Close">&times;</button>
+                </div>
+                
+                <div class="help-section">
+                    <h3>Main Screen (Year View)</h3>
+                    <p>Navigate between years using the arrows next to the year at the top. Click on any month to open its detailed view. You can set your total vacation days in the top input field.</p>
+                </div>
+                
+                <div class="help-section">
+                    <h3>Selected Month Screen</h3>
+                    <p>In the specific month view, click on any day to open an options menu:</p>
+                    <ul>
+                        <li><span class="legend-box vacation-box inline-box"></span> <strong>Vacation day:</strong> Marks the day in green. The marked day will be subtracted from your available days.</li>
+                        <li><span class="legend-box non-working-box inline-box"></span> <strong>Non-working day:</strong> Marks the day in red (e.g., public holidays). It does not subtract from your available days.</li>
+                        <li><strong>Clear selection:</strong> Removes any previous mark from the day, returning it to its normal state.</li>
+                    </ul>
+                </div>
+
+                <div class="help-section">
+                    <h3>Other features</h3>
+                    <p>Navigate back from the month view by clicking the <strong>← Back</strong> button.<br/>
+                    You can use the <strong>↓ Export</strong> button to download a JSON file saving your configured information, as well as the <strong>↑ Import</strong> button to load your previously saved progress.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
